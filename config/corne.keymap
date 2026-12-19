@@ -87,6 +87,15 @@
       require-prior-idle-ms = <150>;
       bindings = <&vim_quit>;
     };
+
+    // Left outer + left middle thumb (Tab + Backspace) toggles the
+    // number layer on/off. Holding Backspace still works as before.
+    combo_numtog {
+      timeout-ms = <50>;
+      key-positions = <36 37>;
+      require-prior-idle-ms = <150>;
+      bindings = <&tog NUM>;
+    };
   };
 
   macros {
@@ -119,7 +128,7 @@
 &none   /**/  &none         &kp LA(LEFT)  &kp UP        &kp LA(RIGHT) &kp PG_UP  /**/  &kp PLUS   &kp N7  &kp N8  &kp N9  &kp KP_MULTIPLY  /**/  &none
 &none   /**/  &kp SUPER     &kp LEFT      &kp DOWN      &kp RIGHT     &kp PG_DN  /**/  &kp MINUS  &kp N4  &kp N5  &kp N6  &kp SLASH        /**/  &none
 &none   /**/  &kp SUPER2    &none         &none         &kp HOME      &kp END    /**/  &kp N0     &kp N1  &kp N2  &kp N3  &kp DOT          /**/  &none
-              &trans  &trans  &trans  /**/  &trans  &mo FUNC  &trans
+              &trans  &kp BSPC  &trans  /**/  &trans  &mo FUNC  &trans
 
       >;
     };
